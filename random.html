@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Meisya Ayu 💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffe0ec 0%, #fff5f8 50%, #f8e1f4 100%);
+    color: #4a2c3a;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+  h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+  section {
+    position: relative; z-index: 1;
+    min-height: 100vh; padding: 80px 20px;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    text-align: center;
+  }
+
+  /* HERO */
+  .hero h1 {
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    font-style: italic;
+    background: linear-gradient(135deg, #d63384, #a855f7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 20px;
+    animation: fadeInDown 1.5s ease;
+  }
+  .hero p {
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    max-width: 600px; line-height: 1.8;
+    animation: fadeInUp 1.5s ease 0.5s backwards;
+  }
+  .hero .date {
+    margin-top: 30px; font-size: 0.9rem;
+    color: #a855f7; letter-spacing: 2px;
+  }
+
+  .section-title {
+    font-size: clamp(2rem, 5vw, 3rem);
+    color: #d63384; margin-bottom: 40px;
+    font-style: italic;
+  }
+
+  /* COUNTDOWN */
+  .countdown-wrap {
+    background: rgba(255,255,255,0.6);
+    backdrop-filter: blur(10px);
+    padding: 40px 30px; border-radius: 25px;
+    box-shadow: 0 15px 40px rgba(214, 51, 132, 0.2);
+    max-width: 800px; width: 100%;
+    border: 1px solid rgba(255,255,255,0.8);
+  }
+  .countdown-wrap h3 {
+    color: #a855f7; font-size: 1.2rem;
+    margin-bottom: 10px; letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .countdown-wrap .start-date {
+    color: #d63384; font-style: italic;
+    margin-bottom: 30px; font-size: 1.1rem;
+  }
+  .countdown-boxes {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+  }
+  .count-box {
+    background: linear-gradient(135deg, #d63384, #a855f7);
+    color: white; padding: 20px 10px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(214, 51, 132, 0.3);
+  }
+  .count-box .num {
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    font-weight: 700; font-family: 'Playfair Display', serif;
+    line-height: 1;
+  }
+  .count-box .label {
+    font-size: 0.8rem; margin-top: 8px;
+    letter-spacing: 1px; text-transform: uppercase;
+    opacity: 0.9;
+  }
+  .countdown-msg {
+    margin-top: 25px; font-style: italic;
+    color: #6b4a5a; font-size: 1rem;
+  }
+
+  /* ALASAN */
+  .reasons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px; max-width: 1000px; width: 100%;
+  }
+  .reason-card {
+    background: rgba(255,255,255,0.7);
+    backdrop-filter: blur(10px);
+    padding: 30px 25px; border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(214, 51, 132, 0.15);
+    transition: transform 0.4s, box-shadow 0.4s;
+    border: 1px solid rgba(255,255,255,0.8);
+  }
+  .reason-card:hover {
+    transform: translateY(-10px) rotate(-1deg);
+    box-shadow: 0 20px 40px rgba(214, 51, 132, 0.3);
+  }
+  .reason-card .icon { font-size: 2.5rem; margin-bottom: 15px; }
+  .reason-card h3 { color: #d63384; margin-bottom: 10px; font-size: 1.3rem; }
+  .reason-card p { font-size: 0.95rem; line-height: 1.6; color: #6b4a5a; }
+
+  /* GALERI SLIDER */
+  .gallery {
+    max-width: 800px; width: 100%;
+    position: relative;
+  }
+  .slider {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(214, 51, 132, 0.25);
+    aspect-ratio: 16/10;
+    background: #fff;
+  }
+  .slide {
+    position: absolute; top: 0; left: 0;
+    width: 100%; height: 100%;
+    opacity: 0; transition: opacity 1s ease;
+  }
+  .slide.active { opacity: 1; }
+  .slide img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+  }
+  .slide .caption {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.7));
+    color: white; padding: 40px 25px 25px;
+    font-style: italic; font-size: 1.1rem;
+  }
+  .slider-btn {
+    position: absolute; top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255,255,255,0.85);
+    border: none; width: 45px; height: 45px;
+    border-radius: 50%; cursor: pointer;
+    font-size: 1.2rem; color: #d63384;
+    transition: all 0.3s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    z-index: 2;
+  }
+  .slider-btn:hover { background: white; transform: translateY(-50%) scale(1.1); }
+  .slider-btn.prev { left: 15px; }
+  .slider-btn.next { right: 15px; }
+  .dots {
+    display: flex; justify-content: center;
+    gap: 10px; margin-top: 20px;
+  }
+  .dot {
+    width: 12px; height: 12px; border-radius: 50%;
+    background: rgba(214, 51, 132, 0.3);
+    cursor: pointer; transition: all 0.3s;
+    border: none;
+  }
+  .dot.active {
+    background: #d63384;
+    width: 30px; border-radius: 6px;
+  }
+
+  /* SURAT CINTA */
+  .letter {
+    background: #fffaf0;
+    max-width: 700px; padding: 50px 40px;
+    border-radius: 10px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+    font-family: 'Playfair Display', serif;
+    font-style: italic; line-height: 2;
+    position: relative;
+    background-image:
+      linear-gradient(#fffaf0, #fffaf0),
+      repeating-linear-gradient(transparent, transparent 31px, #f0d4dc 31px, #f0d4dc 32px);
+  }
+  .letter::before {
+    content: '💌'; position: absolute;
+    top: -25px; left: 50%; transform: translateX(-50%);
+    font-size: 3rem; font-style: normal;
+  }
+  .letter p { margin-bottom: 20px; font-size: 1.1rem; color: #4a2c3a; }
+  .letter .sign { text-align: right; margin-top: 30px; font-weight: bold; }
+
+  /* FORM PESAN RAHASIA */
+  .secret-form {
+    max-width: 500px; width: 100%;
+    background: rgba(255,255,255,0.7);
+    backdrop-filter: blur(10px);
+    padding: 40px 30px; border-radius: 25px;
+    box-shadow: 0 15px 40px rgba(214, 51, 132, 0.2);
+    border: 1px solid rgba(255,255,255,0.8);
+  }
+  .secret-form p.desc {
+    color: #6b4a5a; margin-bottom: 25px;
+    font-style: italic; line-height: 1.6;
+  }
+  .secret-form input {
+    width: 100%; padding: 14px 20px;
+    border: 2px solid rgba(214, 51, 132, 0.3);
+    border-radius: 50px; font-size: 1rem;
+    font-family: 'Poppins', sans-serif;
+    background: rgba(255,255,255,0.8);
+    outline: none; transition: all 0.3s;
+    margin-bottom: 15px;
+  }
+  .secret-form input:focus {
+    border-color: #d63384;
+    box-shadow: 0 0 0 4px rgba(214, 51, 132, 0.15);
+  }
+  .secret-form button {
+    width: 100%; padding: 14px;
+    background: linear-gradient(135deg, #d63384, #a855f7);
+    color: white; border: none; border-radius: 50px;
+    font-size: 1rem; cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    box-shadow: 0 10px 25px rgba(214, 51, 132, 0.4);
+    transition: all 0.3s;
+  }
+  .secret-form button:hover { transform: translateY(-2px); box-shadow: 0 15px 35px rgba(214, 51, 132, 0.5); }
+  .secret-reveal {
+    margin-top: 25px; padding: 25px;
+    background: linear-gradient(135deg, #d63384, #a855f7);
+    color: white; border-radius: 15px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic; font-size: 1.3rem;
+    opacity: 0; transform: translateY(20px);
+    transition: all 0.8s ease;
+    display: none;
+  }
+  .secret-reveal.show {
+    opacity: 1; transform: translateY(0);
+    display: block;
+    animation: glowPulse 2s infinite;
+  }
+  @keyframes glowPulse {
+    0%, 100% { box-shadow: 0 10px 30px rgba(214, 51, 132, 0.4); }
+    50% { box-shadow: 0 10px 50px rgba(214, 51, 132, 0.8); }
+  }
+
+  /* LOVE BTN */
+  .love-btn {
+    margin-top: 40px; padding: 15px 40px;
+    background: linear-gradient(135deg, #d63384, #a855f7);
+    color: white; border: none; border-radius: 50px;
+    font-size: 1.1rem; cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    box-shadow: 0 10px 25px rgba(214, 51, 132, 0.4);
+    transition: all 0.3s;
+  }
+  .love-btn:hover { transform: scale(1.05); }
+
+  /* FOOTER */
+  footer {
+    padding: 40px 20px; text-align: center;
+    background: rgba(255,255,255,0.5);
+    backdrop-filter: blur(10px);
+  }
+  footer p { color: #a855f7; font-style: italic; }
+  .forever {
+    font-size: 2rem; margin-top: 15px;
+    animation: pulse 1.5s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+  }
+
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Popup hati saat klik tombol */
+  .popup-heart {
+    position: fixed; font-size: 2rem;
+    pointer-events: none; z-index: 999;
+    animation: popHeart 1.5s ease-out forwards;
+  }
+  @keyframes popHeart {
+    0% { transform: scale(0) translateY(0); opacity: 1; }
+    50% { transform: scale(1.5) translateY(-100px); opacity: 1; }
+    100% { transform: scale(1) translateY(-300px); opacity: 0; }
+  }
+
+  @media (max-width: 500px) {
+    .countdown-boxes { grid-template-columns: repeat(2, 1fr); }
+    .letter { padding: 40px 25px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>Untuk Meisya Ayu</h1>
+  <p>Di antara jutaan bintang di langit, kamu adalah yang paling terang di hatiku. Halaman kecil ini kubuat khusus untukmu, sebagai pengingat bahwa kamu dicintai — hari ini, besok, dan selamanya.</p>
+  <div class="date">— Senin, 6 Juli 2026 —</div>
+</section>
+
+<!-- COUNTDOWN HARI JADIAN -->
+<section>
+  <h2 class="section-title">Waktu Kita Bersama</h2>
+  <div class="countdown-wrap">
+    <h3>Sejak Hari Itu</h3>
+    <div class="start-date">26 Juni 2026 — hari dimana segalanya dimulai 💕</div>
+    <div class="countdown-boxes">
+      <div class="count-box">
+        <div class="num" id="days">0</div>
+        <div class="label">Hari</div>
+      </div>
+      <div class="count-box">
+        <div class="num" id="hours">0</div>
+        <div class="label">Jam</div>
+      </div>
+      <div class="count-box">
+        <div class="num" id="minutes">0</div>
+        <div class="label">Menit</div>
+      </div>
+      <div class="count-box">
+        <div class="num" id="seconds">0</div>
+        <div class="label">Detik</div>
+      </div>
+    </div>
+    <div class="countdown-msg">...dan aku akan terus mencintaimu di setiap detiknya.</div>
+  </div>
+</section>
+
+<!-- ALASAN -->
+<section>
+  <h2 class="section-title">Mengapa Kamu Istimewa</h2>
+  <div class="reasons">
+    <div class="reason-card">
+      <div class="icon">✨</div>
+      <h3>Senyummu</h3>
+      <p>Setiap kali kamu tersenyum, duniaku terasa lebih hangat. Senyummu adalah obat dari segala lelahku.</p>
+    </div>
+    <div class="reason-card">
+      <div class="icon">💖</div>
+      <h3>Kebaikanmu</h3>
+      <p>Hatimu selembut sutra. Cara kamu peduli padaku membuatku semakin jatuh cinta setiap hari.</p>
+    </div>
+    <div class="reason-card">
+      <div class="icon">🌸</div>
+      <h3>Tawamu</h3>
+      <p>Suara tawamu adalah melodi favoritku. Aku rela melakukan hal bodoh apapun hanya untuk mendengarnya.</p>
+    </div>
+    <div class="reason-card">
+      <div class="icon">🌙</div>
+      <h3>Kamu adalah Rumah</h3>
+      <p>Di dekatmu, aku merasa pulang. Kamu bukan hanya kekasih, kamu adalah tempat ternyaman untuk berlabuh.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALERI KENANGAN -->
+<section>
+  <h2 class="section-title">Galeri Kenangan Kita</h2>
+  <div class="gallery">
+    <div class="slider">
+      <div class="slide active">
+        <img src="c:\Users\zavel\Downloads\737758393_27688525444150910_4638932740242279833_n.jpg" alt="Kenangan 1">
+        <div class="caption">Kenangan pertama yang tak terlupakan 🌸</div>
+      </div>
+      <div class="slide">
+        <img src="c:\Users\zavel\Downloads\730119754_2513763702396008_8665878031181473381_n.jpg" alt="Kenangan 2">
+        <div class="caption">Hari dimana aku sadar, aku jatuh cinta 💕</div>
+      </div>
+      <div class="slide">
+        <img src="c:\Users\zavel\Downloads\730584470_1344657277731832_12857813727286864_n.jpg" alt="Kenangan 3">
+        <div class="caption">Tawamu di sore itu masih teringat jelas ✨</div>
+      </div>
+      <div class="slide">
+        <img src="c:\Users\zavel\Downloads\733443012_887272837203618_4090770750097389404_n.jpg" alt="Kenangan 4">
+        <div class="caption">Setiap momen bersamamu adalah hadiah 🎁</div>
+      </div>
+      <div class="slide">
+        <img src="c:\Users\zavel\Downloads\731417141_1017886137462394_355988714804279801_n.jpg" alt="Kenangan 5">
+        <div class="caption">Dan masih banyak cerita kita yang akan datang... 💞</div>
+      </div>
+      <button class="slider-btn prev" onclick="changeSlide(-1)">❮</button>
+      <button class="slider-btn next" onclick="changeSlide(1)">❯</button>
+    </div>
+    <div class="dots" id="dots"></div>
+  </div>
+</section>
+
+<!-- SURAT CINTA -->
+<section>
+  <h2 class="section-title">Surat Kecil Untukmu</h2>
+  <div class="letter">
+    <p>Meisya sayang,</p>
+    <p>Aku tidak pandai merangkai kata, tapi aku ingin kamu tahu — sejak kamu masuk ke dalam hidupku, segalanya berubah menjadi lebih berwarna. Hari-hariku yang biasa saja, menjadi berarti karena ada kamu di dalamnya.</p>
+    <p>Terima kasih sudah menjadi alasan aku tersenyum di pagi hari, dan menjadi doa terakhir yang kuucapkan sebelum tidur. Terima kasih sudah sabar, sudah peduli, sudah menjadi kamu — versi terbaik dari seseorang yang pernah aku temui.</p>
+    <p>Aku tidak janji bahwa aku sempurna, tapi aku janji akan selalu berusaha menjadi yang terbaik untukmu. Karena kamu layak mendapatkan segala keindahan di dunia ini.</p>
+    <p class="sign">— Daffa Maajid 💕</p>
+  </div>
+  <button class="love-btn" onclick="sendLove(event)">Kirim Ciuman Untukmu 💋</button>
+</section>
+
+<!-- FORM PESAN RAHASIA -->
+<section>
+  <h2 class="section-title">Pesan Rahasia</h2>
+  <div class="secret-form">
+    <p class="desc">Ada sesuatu yang ingin kusampaikan padamu, Meisya. Ketik namamu di bawah untuk membuka pesannya...</p>
+    <input type="text" id="secretName" placeholder="Ketik namamu di sini, sayang...">
+    <button onclick="revealSecret()">Buka Pesan Rahasia 🔐</button>
+    <div class="secret-reveal" id="secretReveal">
+      <div style="font-size: 0.9rem; opacity: 0.9; margin-bottom: 10px;">Untuk: <span id="revealName"></span></div>
+      <div style="font-size: 1.5rem; font-weight: bold;">"You are my favorite girl"</div>
+      <div style="font-size: 0.9rem; opacity: 0.9; margin-top: 15px;">— selamanya milikmu 💕</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Dibuat dengan sepenuh hati, khusus untuk Meisya Ayu</p>
+  <div class="forever">💞</div>
+  <p style="margin-top:10px; font-size:0.85rem;">You are my favorite everything.</p>
+</footer>
+
+<script>
+  /* ===== COUNTDOWN HARI JADIAN ===== */
+  const startDate = new Date('2026-06-26T00:00:00').getTime();
+  function updateCountdown() {
+    const now = new Date().getTime();
+    const diff = now - startDate;
+    if (diff < 0) return;
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+    document.getElementById('days').textContent = days;
+    document.getElementById('hours').textContent = hours;
+    document.getElementById('minutes').textContent = minutes;
+    document.getElementById('seconds').textContent = seconds;
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  /* ===== GALERI SLIDER ===== */
+  const slides = document.querySelectorAll('.slide');
+  const dotsContainer = document.getElementById('dots');
+  let currentSlide = 0;
+
+  // Buat dots otomatis
+  slides.forEach((_, i) => {
+    const dot = document.createElement('button');
+    dot.className = 'dot' + (i === 0 ? ' active' : '');
+    dot.onclick = () => goToSlide(i);
+    dotsContainer.appendChild(dot);
+  });
+
+  function goToSlide(idx) {
+    slides[currentSlide].classList.remove('active');
+    document.querySelectorAll('.dot')[currentSlide].classList.remove('active');
+    currentSlide = (idx + slides.length) % slides.length;
+    slides[currentSlide].classList.add('active');
+    document.querySelectorAll('.dot')[currentSlide].classList.add('active');
+  }
+  function changeSlide(dir) { goToSlide(currentSlide + dir); }
+
+  // Auto slide setiap 5 detik
+  setInterval(() => changeSlide(1), 5000);
+
+  /* ===== FORM PESAN RAHASIA ===== */
+  function revealSecret() {
+    const name = document.getElementById('secretName').value.trim();
+    const reveal = document.getElementById('secretReveal');
+    const revealName = document.getElementById('revealName');
+    if (!name) {
+      revealName.textContent = 'Meisya Ayu';
+    } else {
+      revealName.textContent = name;
+    }
+    reveal.classList.add('show');
+  }
+
+  // Enter untuk submit
+  document.getElementById('secretName').addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') revealSecret();
+  });
+
+  /* ===== TOMBOL KIRIM CINTA ===== */
+  const emojis = ['💕', '💖', '💗', '💝', '🌸', '✨'];
+  function sendLove(e) {
+    for (let i = 0; i < 15; i++) {
+      setTimeout(() => {
+        const heart = document.createElement('span');
+        heart.className = 'popup-heart';
+        heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        heart.style.left = (e.clientX + (Math.random() - 0.5) * 100) + 'px';
+        heart.style.top = e.clientY + 'px';
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 1500);
+      }, i * 80);
+    }
+  }
+</script>
+</body>
+</html>
